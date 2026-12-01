@@ -26,21 +26,49 @@ for user in users.items():
 conn.commit()
 
 
-def main():
+def vulnerable_login(uname, paswd):
     while True:
-        uname = input("username: ")
-        paswd = input("password: ")
+
         query = (
             "SELECT * FROM users "
             "WHERE username = '" + uname + "' AND password = '" + paswd + "'"
         )
+        print(query)
         c.execute(query)
         rows = c.fetchall()
         if rows:
             for row in rows:
                 print("wellcome")
         else:
-            print("username not found")
+            print("Invalid username or password")
+
+
+def safe_login(uname, paswd):
+    while True:
+        query = """
+                SELECT * FROM users
+                WHERE username = ? AND password = ?
+                """
+        print(query)
+        c.execute(query, (uname, paswd))
+        rows = c.fetchall()
+        if rows:
+            for row in rows:
+                print("wellcome")
+        else:
+            print("Invalid username or password")
+
+
+def main():
+    login_type = input("[1]safe\n[2]vulnerable: ").strip()
+    uname = input("username: ").strip()
+    paswd = input("password: ").strip()
+    if login_type == "1":
+        safe_login(uname, paswd)
+    elif login_type == "2":
+        vulnerable_login(uname, paswd)
+    else:
+        print("Invalid option")
 
 
 if __name__ == "__main__":
