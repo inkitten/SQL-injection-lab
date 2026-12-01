@@ -24,3 +24,24 @@ for user in users.items():
         (user[0], user[1]),
     )
 conn.commit()
+
+
+def main():
+    while True:
+        uname = input("username: ")
+        paswd = input("password: ")
+        query = (
+            "SELECT * FROM users "
+            "WHERE username = '" + uname + "' AND password = '" + paswd + "'"
+        )
+        c.execute(query)
+        rows = c.fetchall()
+        if rows:
+            for row in rows:
+                print("wellcome")
+        else:
+            print("username not found")
+
+
+if __name__ == "__main__":
+    main()
