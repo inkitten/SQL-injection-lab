@@ -27,36 +27,33 @@ conn.commit()
 
 
 def vulnerable_login(uname, paswd):
-    while True:
 
-        query = (
-            "SELECT * FROM users "
-            "WHERE username = '" + uname + "' AND password = '" + paswd + "'"
-        )
-        print(query)
-        c.execute(query)
-        rows = c.fetchall()
-        if rows:
-            for row in rows:
-                print("wellcome")
-        else:
-            print("Invalid username or password")
+    query = (
+        "SELECT * FROM users "
+        "WHERE username = '" + uname + "' AND password = '" + paswd + "'"
+    )
+    print(query)
+    c.execute(query)
+    rows = c.fetchone()
+    if rows:
+        for row in rows:
+            print("wellcome")
+    else:
+        print("Invalid username or password")
 
 
 def safe_login(uname, paswd):
-    while True:
-        query = """
+    query = """
                 SELECT * FROM users
                 WHERE username = ? AND password = ?
                 """
-        print(query)
-        c.execute(query, (uname, paswd))
-        rows = c.fetchall()
-        if rows:
-            for row in rows:
-                print("wellcome")
-        else:
-            print("Invalid username or password")
+    c.execute(query, (uname, paswd))
+    rows = c.fetchone()
+    if rows:
+        for row in rows:
+            print("wellcome")
+    else:
+        print("Invalid username or password")
 
 
 def main():
