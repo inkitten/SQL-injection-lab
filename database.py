@@ -34,10 +34,10 @@ def vulnerable_login(uname, paswd):
     )
     print(query)
     c.execute(query)
-    row = c.fetchone()
-    if row:
-
-        print("wellcome")
+    rows = c.fetchall()
+    if rows:
+        for row in rows:
+            print("welcome")
     else:
         print("Invalid username or password")
 
@@ -51,7 +51,7 @@ def safe_login(uname, paswd):
     row = c.fetchone()
     if row:
 
-        print("wellcome")
+        print("welcome")
     else:
         print("Invalid username or password")
 
